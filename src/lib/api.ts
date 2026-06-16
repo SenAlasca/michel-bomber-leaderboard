@@ -56,3 +56,10 @@ export function setUser(userId: string, username: string) {
   localStorage.setItem("user_id", userId);
   localStorage.setItem("username", username);
 }
+
+export async function loginWithDeLinda(): Promise<string> {
+  const res = await fetch("/api/auth/links", { method: "POST" });
+  const data = await res.json();
+  if (!data.auth_url) throw new Error(data.error || "Failed to start login");
+  return data.auth_url;
+}

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { getUser } from "@/lib/api";
 
 const links = [
   { href: "/", label: "Home" },
@@ -11,6 +13,20 @@ const links = [
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [username, setUsername] = useState<string | null>(null);
+
+  useEffect(() => {
+    const user = getUser();
+    if (user) setUsername(user.username);
+  }, []);
+
+  function handleLogout() {
+    localStorage.removeItem("user_id");
+    localStorage.removeItem("username");
+    setUsername(null);
+    router.push("/");
+  }
 
   return (
     <div className="container">
@@ -24,6 +40,25 @@ export default function Header() {
             {l.label}
           </Link>
         ))}
+        {username && (
+          <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 12 }}>
+            <span style={{ fontSize: 14, color: "#666" }}>{username}</span>
+            <button
+              onClick={handleLogout}
+              style={{
+                padding: "4px 10px",
+                borderRadius: 6,
+                border: "1px solid #ddd",
+                background: "#fff",
+                fontSize: 13,
+                cursor: "pointer",
+                color: "#666",
+              }}
+            >
+              Logout
+            </button>
+          </span>
+        )}
       </nav>
     </div>
   );

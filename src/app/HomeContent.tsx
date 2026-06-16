@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { getUserProfile, setUser, getUser, type UserProfile } from "@/lib/api";
+import { getUserProfile, setUser, getUser, loginWithDeLinda, type UserProfile } from "@/lib/api";
 import RankCard from "@/components/RankCard";
 
 export default function HomeContent() {
@@ -39,7 +39,13 @@ export default function HomeContent() {
       });
   }, [searchParams]);
 
-  function handleLookup(e: React.FormEvent) {
+  function handleLogin() {
+    loginWithDeLinda().then((url) => {
+      window.location.href = url;
+    });
+  }
+
+  function handleManualLookup(e: React.FormEvent) {
     e.preventDefault();
     const id = manualId.trim();
     if (!id) return;
@@ -66,8 +72,27 @@ export default function HomeContent() {
     return (
       <div className="container">
         <div className="card">
-          <h2>Enter your De Linda ID</h2>
-          <form onSubmit={handleLookup} style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          <h2>Sign in</h2>
+          <button
+            onClick={handleLogin}
+            style={{
+              marginTop: 12,
+              padding: "10px 20px",
+              borderRadius: 8,
+              border: "none",
+              background: "#333",
+              color: "#fff",
+              fontSize: 15,
+              cursor: "pointer",
+            }}
+          >
+            Login with De Linda
+          </button>
+        </div>
+
+        <div className="card">
+          <h2>Or enter your De Linda ID manually</h2>
+          <form onSubmit={handleManualLookup} style={{ display: "flex", gap: 8, marginTop: 8 }}>
             <input
               type="text"
               value={manualId}
@@ -88,7 +113,7 @@ export default function HomeContent() {
                 padding: "8px 16px",
                 borderRadius: 8,
                 border: "none",
-                background: "#333",
+                background: "#555",
                 color: "#fff",
                 fontSize: 15,
                 cursor: "pointer",
