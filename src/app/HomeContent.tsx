@@ -10,6 +10,9 @@ export default function HomeContent() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [manualId, setManualId] = useState("");
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [looking, setLooking] = useState(false);
 
   useEffect(() => {
     const uid = searchParams.get("user_id");
@@ -22,7 +25,6 @@ export default function HomeContent() {
     const user = getUser();
     if (!user) {
       setLoading(false);
-      setError("Open this page from the game to see your stats.");
       return;
     }
 
@@ -37,7 +39,69 @@ export default function HomeContent() {
       });
   }, [searchParams]);
 
-  if (loading) return <div className="container"><p>Loading...</p></div>;
+  function handleLookup(e: React.FormEvent) {
+    e.preventDefault();
+    const id = manualId.trim();
+    if (!id) return;
+
+    setLooking(true);
+    setLookupError(null);
+
+    getUserProfile(id)
+      .then((data) => {
+        setUser(data.user_id, data.username);
+        setProfile(data);
+        setLoading(false);
+        setLooking(false);
+      })
+      .catch((err) => {
+        setLookupError(err.message || "ID not found.");
+        setLooking(false);
+      });
+  }
+
+  if (loading && !looking) return <div className="container"><p>Loading...</p></div>;
+
+  if (!loading && !profile && !error) {
+    return (
+      <div className="container">
+        <div className="card">
+          <h2>Enter your De Linda ID</h2>
+          <form onSubmit={handleLookup} style={{ display: "flex", gap: 8, marginTop: 8 }}>
+            <input
+              type="text"
+              value={manualId}
+              onChange={(e) => setManualId(e.target.value)}
+              placeholder="e.g. user_3Df4R4BU8IOtXFNH4ff737C0IPR"
+              style={{
+                flex: 1,
+                padding: "8px 12px",
+                borderRadius: 8,
+                border: "1px solid #ddd",
+                fontSize: 15,
+              }}
+            />
+            <button
+              type="submit"
+              disabled={looking}
+              style={{
+                padding: "8px 16px",
+                borderRadius: 8,
+                border: "none",
+                background: "#333",
+                color: "#fff",
+                fontSize: 15,
+                cursor: "pointer",
+              }}
+            >
+              {looking ? "Looking..." : "Look up"}
+            </button>
+          </form>
+          {lookupError && <p style={{ color: "#c00", marginTop: 8, fontSize: 14 }}>{lookupError}</p>}
+        </div>
+      </div>
+    );
+  }
 
   if (error || !profile) {
     return (

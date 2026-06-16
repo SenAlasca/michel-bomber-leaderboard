@@ -1,0 +1,693 @@
+{
+  "info": {
+    "_postman_id": "e521f2b1-fc8b-46aa-95d0-9b12831774b3",
+    "name": "De Linda Auth API Docs",
+    "description": "The API surface for De Linda Auth services. This API allows third-party services to securely register, generate authentication intent links, and retrieve end-to-end encrypted user identity profiles after the user grants consent.\n\nAccess is restricted to the allowlisted users `user_3Df4R4BU8IOtXFNH4ff737C0IPR` and `user_3DLf12dV7Tqd8pvSuPuPn3H3z2s`.\n\nContact Support:\n Name: De Linda Support",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48563870"
+  },
+  "item": [
+    {
+      "name": "v1",
+      "item": [
+        {
+          "name": "services",
+          "item": [
+            {
+              "name": "Register a new third-party service",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{bearerToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"De Linda Chat App\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/services",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "services"
+                  ]
+                },
+                "description": "A private provisioning endpoint that registers a new third-party application, generating its `client_id` and securely storing its AES `secret_key`."
+              },
+              "response": [
+                {
+                  "name": "Service created successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"De Linda Chat App\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/services",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "services"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"Service created successfully\",\n  \"client_id\": \"0b6a7783-79df-4501-9232-e03f891419bc\",\n  \"secret_key\": \"b8086c1eebb9fa13799b14bb45e504dba3a543af7a7a00f7a4a1d033ca13ecae\"\n}"
+                },
+                {
+                  "name": "Invalid JSON body or missing name.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"De Linda Chat App\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/services",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "services"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid or expired token\"\n}"
+                },
+                {
+                  "name": "Unauthorized. Admin key is missing or invalid.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"De Linda Chat App\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/services",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "services"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid or expired token\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "auth-links",
+          "item": [
+            {
+              "name": "Create an active authorization link",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"service_id\": \"33a50464-36f8-4a4f-b094-49e88c2f9d99\",\n  \"redirect_url\": \"https://example.com/callback\",\n  \"scopes\": [\n    \"profile\",\n    \"email\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/auth-links",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "auth-links"
+                  ]
+                },
+                "description": "Pre-registers an authorization intent on the server and generates a formatted `auth_url`. The third party should immediately HTTP redirect the user's browser to this `auth_url`.\n\nOnly the allowlisted users `user_3Df4R4BU8IOtXFNH4ff737C0IPR` and `user_3DLf12dV7Tqd8pvSuPuPn3H3z2s` should be permitted to complete this flow.\n\nThe current scopes that are avalible are: profile, email. (please always use both)"
+              },
+              "response": [
+                {
+                  "name": "Auth link and intent created successfully",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"service_id\": \"0b6a7783-79df-4501-9232-e03f891419bc\",\n  \"redirect_url\": \"https://example.com/callback\",\n  \"scopes\": [\n    \"profile\",\n    \"email\"\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/auth-links",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "auth-links"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"request_id\": \"9afa8b83-6ed8-4a35-b532-6869016b0b7f\",\n  \"auth_url\": \"https://auth.delinda.site/authorize?service_id=0b6a7783...&redirect_url=...\"\n}"
+                },
+                {
+                  "name": "Missing or invalid request body properties.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"service_id\": \"0b6a7783-79df-4501-9232-e03f891419bc\",\n  \"redirect_url\": \"https://example.com/callback\",\n  \"scopes\": [\n    \"profile\",\n    \"email\"\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/auth-links",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "auth-links"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid or expired token\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "user-data",
+          "item": [
+            {
+              "name": "Exchange a consumed token for encrypted user data",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"febab966ea79d0a3a65ded5d277d65d3db39e05d01d01983c8312c09d9e55e5e\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/user-data",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "user-data"
+                  ]
+                },
+                "description": "This server-to-server endpoint is called by the third party after the user is redirected back to them.  \nIt consumes the single-use `token` and returns the true user profile securely encrypted using the third-party's `secret_key`. Only the allowlisted users `user_3Df4R4BU8IOtXFNH4ff737C0IPR` and `user_3DLf12dV7Tqd8pvSuPuPn3H3z2s` should ever receive a valid token.\n\nExample response (after decryption):\n\n{  \n\"id\": \"user_3DLf12dV7Tqd8pvSuPuPn3H3z2s\",  \n\"emailAddress\": \"email@email.com\",  \n\"firstName\": null,  \n\"lastName\": null,  \n\"username\": \"username\",  \n\"createdAt\": 1778066051607,  \n\"verification_key\": \"d3d33032958c0ed0daf12537a2b4486abafeb1a3cf38f267301a40462db35cc6\"  \n}\n\n### How to Decrypt the Data\n\nThe returned `data` string uses AES-256-GCM and is separated by colons: `ivHex:authTagHex:encryptedDataHex`.\n\n**Node.js / TypeScript Example:**\n\n``` javascript\nconst crypto = require('crypto');\nfunction decrypt(payload, secretKeyHex) {\n  // split the payload into its components\n  const [ivHex, authTagHex, encryptedHex] = payload.split(':');\n  // convert hex strings back to buffers\n  const key = Buffer.from(secretKeyHex, 'hex');\n  const iv = Buffer.from(ivHex, 'hex');\n  const authTag = Buffer.from(authTagHex, 'hex');\n  const encryptedText = Buffer.from(encryptedHex, 'hex');\n  // create the decipher instance\n  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);\n  decipher.setAuthTag(authTag);\n  // decrypt the string\n  let decrypted = decipher.update(encryptedText, undefined, 'utf8');\n  decrypted += decipher.final('utf8');\n  return JSON.parse(decrypted);\n}\n\n ```"
+              },
+              "response": [
+                {
+                  "name": "Returns encrypted user data compound string.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"febab966ea79d0a3a65ded5d277d65d3db39e05d01d01983c8312c09d9e55e5e\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/user-data",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "user-data"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": \"b2bd9175a5717ab5a8e3222b:7947579da9487a...:2a432d68f79e5dd9e4af9...\"\n}"
+                },
+                {
+                  "name": "Missing token from request body.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"febab966ea79d0a3a65ded5d277d65d3db39e05d01d01983c8312c09d9e55e5e\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/user-data",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "user-data"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid or expired token\"\n}"
+                },
+                {
+                  "name": "Token is invalid, expired, or was already consumed.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"febab966ea79d0a3a65ded5d277d65d3db39e05d01d01983c8312c09d9e55e5e\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/user-data",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "user-data"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid or expired token\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "check-auth",
+          "item": [
+            {
+              "name": "Continuous verification of user auth status",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"verification_key\": \"abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/v1/check-auth",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "check-auth"
+                  ]
+                },
+                "description": "Called by the third party to check if a user is still logged in/linked using the 1-day `verification_key` received during initial token exchange. Only the allowlisted users `user_3Df4R4BU8IOtXFNH4ff737C0IPR` and `user_3DLf12dV7Tqd8pvSuPuPn3H3z2s` should ever produce a positive result.\n"
+              },
+              "response": [
+                {
+                  "name": "Verification check successful. Returns boolean status.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"verification_key\": \"abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/check-auth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "check-auth"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"authenticated\": true\n}"
+                },
+                {
+                  "name": "Verification failed due to expiry or unlink.",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"verification_key\": \"abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678abcd1234efgh5678\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/v1/check-auth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "check-auth"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"authenticated\": true\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://auth.delinda.site"
+    }
+  ]
+}
